@@ -999,7 +999,7 @@ const q=norm(val('busca')),f=val('filtro');
 const rows=adminLoadsToday().filter(c=>(f===''||String(c.status)===f)&&(!q||adminKeys.some(k=>norm(c[k]).includes(q))));
 const field=(label,val)=>'<div><span>'+label+'</span><strong>'+esc(val||'—')+'</strong></div>';
 el.innerHTML=rows.length?rows.map(c=>{
- const idx=Math.max(0,Math.min(6,Number(c.status)||0));
+ const idx=Math.max(0,Math.min(STATUSES.length-1,Number(c.status)||0));
  const key=String(c.id);
  return '<article class="mac s'+idx+'">'
  +'<div class="mac-hd"><strong class="mac-plate">🚚 '+esc(c.placa||'Sem placa')+'</strong><span class="pill mac-status s'+idx+'">'+DASH_ICONS[idx+1]+' '+esc(STATUSES[idx])+'</span></div>'
