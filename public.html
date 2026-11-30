@@ -700,7 +700,7 @@ function drawMobile(){
  const rows=cargas.filter(x=>(filter===''||String(x.status)===filter)&&(!term||FIELDS.some(k=>norm(x[k]).includes(term))));
  host.innerHTML=rows.length?rows.map((x,i)=>{
  const key=String(x.placa||'')+'|'+String(x.carga||'')+'|'+String(x.pedido||'');
- const statusNum=Math.max(0,Math.min(5,Number(x.status)||0));
+ const statusNum=Math.max(0,Math.min(STATUS.length-1,Number(x.status)||0));
  const field=(label,val)=>'<div><span>'+label+'</span><strong>'+esc(val||'—')+'</strong></div>';
  return '<article class="mobile-load-card">'
  +'<div class="mlc-head"><strong class="mlc-plate">🚚 '+esc(x.placa||'Sem placa')+'</strong><span class="pill mlc-status s'+statusNum+'">'+esc(STATUS[statusNum])+'</span></div>'
