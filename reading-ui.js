@@ -57,7 +57,7 @@ function link(t){
  return number+(t.file_available?'<a class="rv-ticket-link" href="/api/ais/file/'+Number(t.id)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir ticket AIS '+esc(t.ticket_number||'')+'">↗ Ver ticket AIS</a>':'<span class="rv-ticket-unavailable" title="Arquivo ainda não foi armazenado no servidor">Reimporte para abrir PDF</span>');
 }
 function card(c){
- const st=Number.isInteger(Number(c.status))?Math.max(0,Math.min(6,Number(c.status))):0;
+ const st=Number.isInteger(Number(c.status))?Math.max(0,Math.min(ST.length-1,Number(c.status))):0;
  const ticket=ticketFor(c);
  const reason=st===6?'<div class="rv-no-load-reason"><strong>Motivo do não carregamento</strong><span>'+esc(c.motivoNaoCarregou||'Não informado')+'</span></div>':'';
  return '<article class="rv-load rv-s'+st+'"><div class="rv-load-head"><div class="rv-load-plate"><span class="rv-load-icon">'+icons[st]+'</span><div><small>PLACA</small><strong>'+esc(c.placa||'—')+'</strong></div></div><span class="rv-pill rv-pill-'+st+'">'+icons[st]+' '+esc(ST[st])+'</span></div>'
@@ -99,13 +99,13 @@ function stats(){
  const linked=all().filter(c=>Boolean(ticketFor(c))).length;
  const withFile=all().filter(c=>Boolean(ticketFor(c)?.file_available)).length;
  const items=[[plannedIcon,'Programados',count],...ST.map((name,i)=>[icons[i],name,byStatus[i]])];
- $('readingStats').innerHTML=items.map(([icon,title,value],i)=>'<div class="rv-kpi rv-kpi-'+i+'"><div class="rv-kpi-title">'+iconTile(icon,i)+'<b>'+title+'</b></div><strong>'+value+'</strong><span class="rv-kpi-note">'+(i===6?'Liberados da programação':i===7?'Ocorrências registradas':'Programação atual')+'</span></div>').join('');
+ $('readingStats').innerHTML=items.map(([icon,title,value],i)=>'<div class="rv-kpi rv-kpi-'+i+'"><div class="rv-kpi-title">'+iconTile(icon,i)+'<b>'+title+'</b></div><strong>'+value+'</strong><span class="rv-kpi-note">'+(i===6?'Liberados da programação':i===7?'Ocorrências registradas':i===8?'Aguardando liberação pelo PCP':'Programação atual')+'</span></div>').join('');
  $('readingProgress').textContent=progress+'%';$('readingProgressRing').style.setProperty('--pct',progress+'%');
  $('readingProgressNote').textContent=released+' de '+count+' cargas liberadas';
  $('readingLinked').textContent=String(linked);
  $('readingFileCount').textContent=withFile+' arquivo(s) disponíveis para abrir';
- $('readingAttention').textContent=String(byStatus[0]+byStatus[4]);
- $('readingAttentionNote').textContent='Aguardando chegada ou liberação';
+ $('readingAttention').textContent=String(byStatus[0]+byStatus[4]+byStatus[7]);
+ $('readingAttentionNote').textContent='Aguardando chegada, liberação ou PCP';
 }
 function draw(){
  stats();
