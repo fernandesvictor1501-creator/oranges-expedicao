@@ -123,6 +123,7 @@ app.get('/ais-upload.js',aut,(req,res)=>res.type('application/javascript').sendF
 app.get('/ais-panel.js',aut,(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'ais-panel.js')));
 require('./ais')(app,aut);
 require('./documents')(app,aut,pool,ready);
+require('./senior-integration')(app,aut,pool,ready);
 require('./plate-editor')(app,aut,pool,ready);
 require('./nf-data')(app,aut,pool,ready);
 app.get('/nf-analysis',readerGate,allow('analiseNF'),(req,res)=>res.sendFile(path.join(__dirname,'nf-analysis.html')));
