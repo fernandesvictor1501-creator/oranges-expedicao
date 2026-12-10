@@ -44,6 +44,7 @@ module.exports=function(app,auth,pool,ready){
    res.status(201).json({ok:true,id:job.rows[0].id,status:'queued'});
   }catch(e){console.error('Senior create job',e.message);sendError(res,'Falha ao solicitar extração',503)}
  });
+ app.get('/api/senior/agent/ping',agentAuth,(req,res)=>res.json({ok:true,connected:true}));
  app.get('/api/senior/agent/next',agentAuth,async(req,res)=>{
   let client;
   try{client=await pool.connect();await client.query('BEGIN');
