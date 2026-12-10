@@ -113,6 +113,7 @@ app.get('/sw.js',(req,res)=>res.type('application/javascript').set('Service-Work
 app.get('/public-productivity.js',(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'public-productivity.js')));
 app.get('/documents-public.js',(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'documents-public.js')));
 app.get('/documents-admin.js',aut,(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'documents-admin.js')));
+app.get('/senior-admin.js',aut,(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'senior-admin.js')));
 app.get('/plate-edit-admin.js',aut,(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'plate-edit-admin.js')));
 app.get('/plate-delete-admin.js',aut,(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'plate-delete-admin.js')));
 app.get('/reader-approvals.js',aut,(req,res)=>res.type('application/javascript').sendFile(path.join(__dirname,'reader-approvals.js')));
