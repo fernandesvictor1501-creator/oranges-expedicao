@@ -6,7 +6,7 @@ function rate(req,label,max){const key=label+':'+req.ip,now=Date.now();const q=a
 function hashPass(pass){const salt=crypto.randomBytes(16).toString('hex');return salt+':'+crypto.scryptSync(pass,salt,64).toString('hex')}
 function validPass(pass,hash){try{const [salt,digest]=String(hash).split(':');const a=Buffer.from(digest,'hex'),b=crypto.scryptSync(pass,salt,64);return a.length===b.length&&crypto.timingSafeEqual(a,b)}catch(e){return false}}
 module.exports=function(app,pool,ready,adminAuth){
-const SECTORS=['Faturamento','Expedição','Logística','Administrativo','Outros'];
+const SECTORS=['Faturamento','Expedição','Logística','Qualidade','Administrativo','Outros'];
 const PERMS=['dashboard','tickets','documentos','analiseNF','produtividade','anteriores'];
 const checkPerms=p=>Array.isArray(p)&&p.length<=6&&p.every(v=>PERMS.includes(v))?[...new Set(p)]:null;
 const init=Promise.resolve(ready).then(async()=>{
