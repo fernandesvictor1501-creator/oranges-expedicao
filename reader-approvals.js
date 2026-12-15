@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SECTORS=['Faturamento','Expedição','Logística','Administrativo','Outros'];
+const SECTORS=['Faturamento','Expedição','Logística','Qualidade','Administrativo','Outros'];
 const ITEMS=[['dashboard','Visão operacional'],['tickets','Consultar tickets AIS'],['documentos','NF-e e Romaneios'],['analiseNF','Análise de NF'],['produtividade','Produtividade'],['anteriores','Datas anteriores']];
 const fmt=s=>{try{return new Date(s).toLocaleString('pt-BR')}catch{return ''}};
 const requests=document.getElementById('readerApprovalsList'),accounts=document.getElementById('readerAccessList');
