@@ -99,7 +99,7 @@ function stats(){
  const linked=all().filter(c=>Boolean(ticketFor(c))).length;
  const withFile=all().filter(c=>Boolean(ticketFor(c)?.file_available)).length;
  const items=[[plannedIcon,'Programados',count],...ST.map((name,i)=>[icons[i],name,byStatus[i]])];
- $('readingStats').innerHTML=items.map(([icon,title,value],i)=>'<div class="rv-kpi rv-kpi-'+i+'"><div class="rv-kpi-title">'+iconTile(icon,i)+'<b>'+title+'</b></div><strong>'+value+'</strong><span class="rv-kpi-note">'+(i===6?'Liberados da programação':i===7?'Ocorrências registradas':i===8?'Aguardando liberação pelo PCP':'Programação atual')+'</span></div>').join('');
+ $('readingStats').innerHTML=items.map(([icon,title,value],i)=>{const status=i===0?'':String(i-1),selected=$('readingStatus').value===status;return '<div class="rv-kpi rv-kpi-'+i+' rv-kpi-actionable'+(selected?' rv-kpi-selected':'')+'" role="button" tabindex="0" data-reading-kpi="'+status+'" aria-pressed="'+selected+'" aria-label="Ver veículos em '+esc(title)+': '+value+'"><div class="rv-kpi-title">'+iconTile(icon,i)+'<b>'+esc(title)+'</b></div><strong>'+value+'</strong><span class="rv-kpi-note">'+(i===6?'Liberados da programação':i===7?'Ocorrências registradas':i===8?'Aguardando liberação pelo PCP':'Programação atual')+' · Ver veículos</span></div>'}).join('');
  $('readingProgress').textContent=progress+'%';$('readingProgressRing').style.setProperty('--pct',progress+'%');
  $('readingProgressNote').textContent=released+' de '+count+' cargas liberadas';
  $('readingLinked').textContent=String(linked);
@@ -125,6 +125,27 @@ function draw(){
 }
 const previousRender=render;
 render=function(){previousRender();draw()};
+
+function selectVehiclesByStage(status){
+ $('readingStatus').value=status;
+ $('readingSearch').value='';
+ draw();
+ const target=$('readingCards').hidden?$('readingTable'):$('readingCards');
+ target?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('readingStats').addEventListener('click',event=>{
+ const tile=event.target.closest('[data-reading-kpi]');
+ if(tile&&$('readingStats').contains(tile))selectVehiclesByStage(tile.dataset.readingKpi);
+});
+$('readingStats').addEventListener('keydown',event=>{
+ if((event.key==='Enter'||event.key===' ')&&event.target.matches('[data-reading-kpi]')){
+  event.preventDefault();event.target.click();
+ }
+});
+const kpiCSS=document.createElement('style');
+kpiCSS.id='reader-kpi-click-style';
+kpiCSS.textContent='#readingStats .rv-kpi-actionable{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#readingStats .rv-kpi-actionable:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(45,25,45,.12)}#readingStats .rv-kpi-actionable:focus-visible{outline:3px solid #8d4776;outline-offset:3px}#readingStats .rv-kpi-selected{outline:2px solid #97426f;outline-offset:-2px;box-shadow:0 0 0 2px rgba(151,66,111,.12)}#readingCards,#readingTable{scroll-margin-top:95px}';
+document.head.appendChild(kpiCSS);
 $('readingSearch').addEventListener('input',draw);
 $('readingStatus').addEventListener('change',draw);
 $('readingSort').addEventListener('change',()=>{sort=$('readingSort').value;draw()});
